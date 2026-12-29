@@ -42,7 +42,7 @@ def pagina(sezioni, adesso):
         blocchi += f"<section><h2>{titolo}</h2><ul>{righe}</ul></section>"
     with open("modello.html", encoding="utf-8") as f:
         out = f.read()
-    return (out.replace("{{CURIOSITA}}", html.escape(fatto))
+    return (out.replace("{{CURIOSITA}}", "<br><br>".join(html.escape(x) for x in fatti)
                .replace("{{AGGIORNATO}}", f"{adesso:%d/%m/%Y alle %H:%M}")
                .replace("{{SEZIONI}}", blocchi))
 
