@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tripla 20: freccette ogni giorno</title>
+<style>
+:root{color-scheme:light dark;--fondo:#f7f8f6;--testo:#17201b;--verde:#0b6b45;--rosso:#b9232f;--riga:#cfd6d1}
+@media(prefers-color-scheme:dark){:root{--fondo:#101813;--testo:#edf1ee;--verde:#5cc79a;--rosso:#ff7a80;--riga:#2c3a32}}
+body{margin:0;background:var(--fondo);color:var(--testo);font:17px/1.55 system-ui,sans-serif}
+main{max-width:42rem;margin:auto;padding:1.5rem 1rem 3rem}
+h1{font:800 clamp(2.5rem,12vw,4.5rem)/1 "Arial Narrow",system-ui,sans-serif;margin:0;color:var(--verde)}
+h2{font-size:1.35rem;border-bottom:3px solid var(--verde);padding-bottom:.3rem;margin-top:2.5rem}
+.fatto{font-size:1.35rem;border-left:.6rem solid var(--rosso);padding-left:1rem;margin:2rem 0}
+ul{list-style:none;padding:0}li{padding:.75rem 0;border-bottom:1px solid var(--riga)}
+a{color:inherit}a:hover,a:focus-visible{color:var(--rosso)}
+time,footer{display:block;font-size:.85rem;opacity:.75}
+</style>
+</head>
+<body>
+<main>
+<h1>Tripla 20</h1>
+<p>Freccette: curiosità, tornei e notizie.</p>
+<p class="fatto">{{CURIOSITA}}</p>
+{{SEZIONI}}
+<footer>Aggiornato il {{AGGIORNATO}}. Fonte delle notizie: Google News; gli articoli sono dei rispettivi editori.</footer>
+</main>
+</body>
+</html>
