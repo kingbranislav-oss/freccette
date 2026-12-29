@@ -1,20 +1,31 @@
 """Legge i feed di notizie e ricrea sito/index.html."""
 import datetime as dt, html, json, os, re, urllib.parse, urllib.request
+import unicodedata
 import xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
 from zoneinfo import ZoneInfo
 
-# Cambia qui le ricerche: (titolo della sezione, parole cercate)
+# Fonti delle notizie per sezione: parole cercate su Google News (italiano o inglese) oppure indirizzo di un feed RSS
 SEZIONI = [
-    ("Tornei e risultati", "freccette (torneo OR mondiale OR finale OR risultati) when:14d"),
-    ("Ultime notizie", "freccette OR darts PDC when:7d"),
+    ("Tornei e risultati", [("it", "freccette (torneo OR mondiale OR finale OR risultati) when:14d"),
+                            ("en", "PDC darts (results OR final OR championship) when:7d")]),
+    ("Dal mondo (in inglese)", ["https://feeds.bbci.co.uk/sport/darts/rss.xml",
+                                ("en", "site:pdc.tv darts when:7d"),
+                                ("en", "site:dartsnews.com when:3d"),
+                                ("en", "site:skysports.com darts when:7d")]),
+    ("Ultime notizie", [("it", "freccette when:7d"), ("it", "darts PDC when:7d")]),
 ]
 ROMA = ZoneInfo("Europe/Rome")
 
-def leggi(query):
-    url = "https://news.google.com/rss/search?" + urllib.parse.urlencode(
-        {"q": query, "hl": "it", "gl": "IT", "ceid": "IT:it"})
+def leggi(fonte):
+    if isinstance(fonte, str):
+        url = fonte
+    else:
+        lingua, parole = fonte
+        paese = "IT" if lingua == "it" else "GB"
+        url = "https://news.google.com/rss/search?" + urllib.parse.urlencode(
+            {"q": parole, "hl": lingua, "gl": paese, "ceid": f"{paese}:{lingua}"})
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
     with urllib.request.urlopen(req, timeout=30) as r:
         root = ET.fromstring(r.read())
@@ -25,12 +36,23 @@ def leggi(query):
             continue
         voci.append((parsedate_to_datetime(i.findtext("pubDate")),
                      i.findtext("title", ""), link))
+    if isinstance(fonte, str) and "bbci" in fonte:
+        voci = [(d, t + " - BBC Sport", l) for d, t, l in voci]
     return sorted(voci, reverse=True)
 
-# Voci di Wikipedia (in inglese) di cui mostrare la foto: aggiungi o togli nomi qui
-FOTO = ["Luke Littler", "Luke Humphries", "Michael van Gerwen", "Gerwyn Price",
-        "Phil Taylor (darts player)", "Fallon Sherrock",
-        "PDC World Darts Championship", "Alexandra Palace"]
+def raccogli(fonti):
+    """Unisce più fonti; se una non risponde si usano le altre."""
+    voci, titoli = [], set()
+    for f in fonti:
+        try:
+            for v in leggi(f):
+                chiave = v[1].rsplit(" - ", 1)[0].lower()
+                if chiave not in titoli:
+                    titoli.add(chiave)
+                    voci.append(v)
+        except Exception as e:
+            print("Fonte non disponibile:", f, e)
+    return sorted(voci, reverse=True)
 
 def wiki(sito, **p):
     p.update(action="query", format="json", formatversion="2")
@@ -39,37 +61,72 @@ def wiki(sito, **p):
     with urllib.request.urlopen(req, timeout=30) as r:
         return json.load(r)["query"]
 
+GIOCATORI = []  # (nome, voce di Wikipedia), riempito da classifica()
+
+def pdc(nome):
+    """Indirizzo della pagina del giocatore sul sito PDC."""
+    n = nome.translate(str.maketrans("łŁøØđĐ", "lLoOdD"))
+    n = unicodedata.normalize("NFKD", n).encode("ascii", "ignore").decode().lower()
+    return "https://www.pdc.tv/players/" + re.sub(r"[^a-z0-9]+", "-", n.replace("'", "")).strip("-")
+
+def a_blocchi(sito, titoli, **p):
+    """Interroga Wikipedia a gruppi di 50 e restituisce {titolo richiesto: pagina}."""
+    out = {}
+    for i in range(0, len(titoli), 50):
+        gruppo = titoli[i:i+50]
+        q = wiki(sito, titles="|".join(gruppo), redirects="1", **p)
+        cambi = {c["from"]: c["to"] for k in ("normalized", "redirects") for c in q.get(k, [])}
+        pagine = {v["title"]: v for v in q["pages"]}
+        for t in gruppo:
+            x = cambi.get(t, t)
+            x = cambi.get(x, x)
+            if x in pagine:
+                out[t] = pagine[x]
+    return out
+
 def galleria():
-    figure = ""
-    for nome in FOTO:
-        try:
-            voce = wiki("en.wikipedia.org", titles=nome, redirects="1", prop="pageimages",
-                        piprop="name", pilicense="free")["pages"][0]
-            info = wiki("commons.wikimedia.org", titles="File:" + voce["pageimage"], prop="imageinfo",
-                        iiprop="url|extmetadata", iiurlwidth="500")["pages"][0]["imageinfo"][0]
-            meta = info["extmetadata"]
-            autore = re.sub("<[^>]+>", "", meta.get("Artist", {}).get("value", "autore non indicato"))
-            licenza = meta.get("LicenseShortName", {}).get("value", "")
-            titolo = html.escape(nome.split(" (")[0])
-            figure += (f'<figure><img src="{html.escape(info["thumburl"])}" alt="{titolo}" loading="lazy">'
-                       f'<figcaption><b>{titolo}</b><br><a href="{html.escape(info["descriptionurl"])}">'
-                       f'Foto: {html.escape(html.unescape(autore).strip())}, {html.escape(licenza)}</a></figcaption></figure>')
-        except Exception as e:
-            print("Foto non trovata:", nome, e)
-    if not figure:
+    try:
+        nomi = dict((voce, nome) for nome, voce in GIOCATORI)
+        immagini = a_blocchi("en.wikipedia.org", list(nomi), prop="pageimages", piprop="name",
+                             pilicense="free", pilimit="50")
+        file = {v: "File:" + p["pageimage"].replace("_", " ") for v, p in immagini.items() if "pageimage" in p}
+        info = a_blocchi("commons.wikimedia.org", list(set(file.values())), prop="imageinfo",
+                         iiprop="url|extmetadata", iiurlwidth="400")
+        foto = []
+        for voce, f in file.items():
+            if "imageinfo" not in info.get(f, {}):
+                continue
+            x = info[f]["imageinfo"][0]
+            m = x["extmetadata"]
+            autore = html.unescape(re.sub("<[^>]+>", "", m.get("Artist", {}).get("value", "autore non indicato"))).strip()
+            foto.append([nomi[voce], x["thumburl"], x["descriptionurl"],
+                         f'{autore}, {m.get("LicenseShortName", {}).get("value", "")}', pdc(nomi[voce])])
+    except Exception as e:
+        print("Foto non disponibili:", e)
         return ""
-    return ('<style>#foto{display:grid;grid-template-columns:repeat(auto-fill,minmax(11rem,1fr));gap:1rem}'
-            '#foto h2{grid-column:1/-1}figure{margin:0}figure img{width:100%;height:14rem;object-fit:cover;object-position:top}'
-            'figcaption{font-size:.8rem}</style>'
-            f'<div id="foto"><h2>Protagonisti e tornei</h2>{figure}</div>'
-            '<script>addEventListener("DOMContentLoaded",()=>document.querySelector("footer").before(document.getElementById("foto")))</script>')
+    if not foto:
+        return ""
+    dati = json.dumps(foto).replace("<", "\\u003c")
+    return ('<style>#foto h2,#foto p{grid-column:1/-1;margin-bottom:0}#foto{display:grid;grid-template-columns:repeat(auto-fill,minmax(11rem,1fr));gap:1rem}'
+            'figure{margin:0;animation:entra .6s}figure img{width:100%;height:15rem;object-fit:cover;object-position:top}figcaption{font-size:.8rem}</style>'
+            '<div id="foto"></div><script>(()=>{const F=' + dati + ';' + """
+const box=document.getElementById("foto"),el=(t,x,d)=>{const e=document.createElement(t);if(x)e.textContent=x;d.append(e);return e};
+el("h2","I professionisti",box);el("p",F.length+" giocatori con una foto libera. Cambiano da sole.",box);
+F.sort(()=>Math.random()-.5);let n=0;const posti=[];
+function metti(p){const[nome,src,fonte,credito,pagina]=F[n++%F.length];p.textContent="";const f=el("figure","",p),a=el("a","",f);a.href=pagina;a.target="_blank";a.rel="noopener";
+const i=el("img","",a);i.src=src;i.alt=nome;const c=el("figcaption","",f);el("b",nome,c);el("br","",c);const l=el("a","Foto: "+credito,c);l.href=fonte}
+for(let i=0;i<Math.min(8,F.length);i++){const p=el("div","",box);posti.push(p);metti(p)}
+let k=0;if(F.length>posti.length)setInterval(()=>{if(!box.matches(":hover,:focus-within"))metti(posti[k++%posti.length])},2500);
+addEventListener("DOMContentLoaded",()=>document.querySelector("footer").before(box))})()</script>""")
 
 class Tabella(HTMLParser):
     """Raccoglie le righe delle tabelle di Wikipedia."""
     def __init__(self):
-        super().__init__(); self.righe=[]; self.riga=None; self.cella=None
+        super().__init__(); self.righe=[]; self.riga=None; self.cella=None; self.voci={}; self.voce=None
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if tag == "a" and self.cella is not None and a.get("href", "").startswith("/wiki/") and ":" not in a["href"]:
+            self.voce = urllib.parse.unquote(a["href"][6:]).replace("_", " ")
         if tag == "tr": self.riga = []
         elif tag in ("td", "th") and self.riga is not None: self.cella = ""
         elif tag == "img" and self.cella is not None: self.cella += a.get("alt") if a.get("alt") in ("Increase", "Decrease", "Steady") else ""
@@ -78,6 +135,8 @@ class Tabella(HTMLParser):
     def handle_endtag(self, tag):
         if tag in ("td", "th") and self.cella is not None:
             self.riga.append(self.cella.strip()); self.cella = None
+            if self.voce:
+                self.voci[self.riga[-1]] = self.voce; self.voce = None
         elif tag == "tr" and self.riga is not None:
             self.righe.append(self.riga); self.riga = None
 
@@ -97,16 +156,17 @@ def classifica():
         return ('<div id="classifica"><h2>Classifica mondiale PDC</h2><p>Non disponibile: '
                 + html.escape(str(e)) + '</p><input id="trova" hidden><table><tbody></tbody></table></div>' + SCRIPT_MENU)
     data = re.search(r"Rankings as of (\d{1,2} \w+ \d{4})", re.sub("<[^>]+>", "", testo))
+    GIOCATORI[:] = [(c[2], t.voci.get(c[2], c[2])) for c in righe]
     corpo = ""
     for pos, var, nome, soldi in righe:
         var = "=" if var in ("", "Steady") else var.replace("Increase", "▲").replace("Decrease", "▼").replace(" ", "")
         corpo += (f'<tr tabindex="0"><td>{pos}</td><td>{html.escape(var)}</td>'
-                  f'<td>{html.escape(nome)}</td><td>{html.escape(soldi)}</td></tr>')
+                  f'<td><a href="{pdc(nome)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">{html.escape(nome)}</a></td><td>{html.escape(soldi)}</td></tr>')
     return ('<div id="classifica"><h2>Classifica mondiale PDC</h2>'
             f'<p>Premi in denaro validi per la classifica{", dati al " + data[1] + " (in inglese)" if data else ""}. Fonte: '
             '<a href="https://en.wikipedia.org/wiki/PDC_World_Rankings">Wikipedia</a>, CC BY-SA.</p>'
             '<input id="trova" type="search" placeholder="Cerca un giocatore" aria-label="Cerca un giocatore">'
-            '<p id="scheda" class="grande" aria-live="polite">Tocca un giocatore per le sue statistiche.</p>'
+            '<p id="scheda" class="grande" aria-live="polite">Il nome apre la pagina PDC; il resto della riga mostra i dettagli.</p>'
             '<div class="scorri"><table><thead><tr><th>Pos.</th><th>Var.</th><th>Giocatore</th><th>Premi</th></tr></thead>'
             f'<tbody>{corpo}</tbody></table></div></div>' + SCRIPT_MENU)
 
@@ -150,7 +210,7 @@ def tema():
             '#bersaglio,body::before{display:none}main{background:#0b1020ed;border-top:6px solid var(--rosso)}'
             'h1{font-family:"Arial Narrow",Impact,system-ui,sans-serif;font-style:italic;text-transform:uppercase}'
             'h2{border-bottom-color:var(--rosso)}</style>'
-            f'<div class="credito">{credito}<small>Versione 5</small></div>')
+            f'<div class="credito">{credito}<small>Versione 7</small></div>')
 
 def pagina(sezioni, adesso, foto=""):
     with open("curiosita.txt", encoding="utf-8") as f:
@@ -159,7 +219,7 @@ def pagina(sezioni, adesso, foto=""):
     blocchi, visti = "", set()
     for titolo, voci in sezioni:
         righe = ""
-        nuove = [v for v in voci if v[2] not in visti][:10]
+        nuove = [v for v in voci if v[2] not in visti][:15]
         for data, testo, link in nuove:
             visti.add(link)
             righe += (f'<li><a href="{html.escape(link)}" target="_blank" rel="noopener">'
@@ -170,6 +230,7 @@ def pagina(sezioni, adesso, foto=""):
         out = f.read()
     out = re.sub(r"<h1>.*?</h1>", lambda m: f"<h1>{html.escape(TITOLO)}</h1>", out)
     out = re.sub(r"<title>.*?</title>", lambda m: f"<title>{html.escape(TITOLO)}</title>", out)
+    out = out.replace("Fonte delle notizie: Google News;", "Fonti delle notizie: Google News e BBC Sport;")
     return (out.replace("{{CURIOSITA}}", elenco)
                .replace("{{AGGIORNATO}}", f"{adesso:%d/%m/%Y alle %H:%M}")
                .replace("{{SEZIONI}}", blocchi)
@@ -177,7 +238,9 @@ def pagina(sezioni, adesso, foto=""):
 
 if __name__ == "__main__":
     # Se un feed non risponde lo script si ferma e resta online la versione precedente
-    dati = [(t, leggi(q)) for t, q in SEZIONI]
+    dati = [(t, raccogli(f)) for t, f in SEZIONI]
+    if not any(v for _, v in dati):
+        raise SystemExit("Nessuna fonte risponde")
     os.makedirs("sito", exist_ok=True)
     with open("sito/index.html", "w", encoding="utf-8") as f:
-        f.write(pagina(dati, dt.datetime.now(ROMA), galleria() + classifica() + tema()))
+        f.write(pagina(dati, dt.datetime.now(ROMA), classifica() + galleria() + tema()))
