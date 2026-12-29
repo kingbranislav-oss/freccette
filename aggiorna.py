@@ -29,7 +29,7 @@ def leggi(query):
 def pagina(sezioni, adesso):
     with open("curiosita.txt", encoding="utf-8") as f:
         fatti = [r.strip() for r in f if r.strip()]
-    fatto = fatti[adesso.toordinal() % len(fatti)]
+    elenco = "<br><br>".join(html.escape(x) for x in fatti)
     blocchi, visti = "", set()
     for titolo, voci in sezioni:
         righe = ""
@@ -42,7 +42,7 @@ def pagina(sezioni, adesso):
         blocchi += f"<section><h2>{titolo}</h2><ul>{righe}</ul></section>"
     with open("modello.html", encoding="utf-8") as f:
         out = f.read()
-    return (out.replace("{{CURIOSITA}}", "<br><br>".join(html.escape(x) for x in fatti))
+    return (out.replace("{{CURIOSITA}}", elenco)
                .replace("{{AGGIORNATO}}", f"{adesso:%d/%m/%Y alle %H:%M}")
                .replace("{{SEZIONI}}", blocchi))
 
