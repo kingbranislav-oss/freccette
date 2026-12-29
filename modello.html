@@ -24,13 +24,61 @@ button[aria-pressed=true]{background:var(--verde);color:var(--fondo)}
 section{animation:entra .3s}@keyframes entra{from{opacity:0}}
 li{transition:padding .2s}li:hover{padding-left:.5rem}[hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+summary{cursor:pointer;font-weight:700;padding:.75rem 0;border-bottom:1px solid var(--riga)}.grande{font-size:1.5rem;white-space:pre-wrap}
+/* giornale */
+body{font-family:Georgia,"Times New Roman",serif}
+body::before{content:"";position:fixed;width:90vmax;height:90vmax;right:-35vmax;top:-25vmax;border-radius:50%;z-index:-1;opacity:.13;
+background:radial-gradient(circle,#b9232f 0 3%,#0b6b45 3% 7%,transparent 7% 38%,#b9232f 38% 42%,transparent 42% 64%,#0b6b45 64% 69%,transparent 69%),repeating-conic-gradient(from -9deg,#111 0 18deg,#d8c9a3 18deg 36deg)}
+main{max-width:70rem}
+h1{font-family:Georgia,serif;text-align:center;border-bottom:6px double var(--testo);padding-bottom:.5rem;color:var(--testo)}
+.data{display:flex;justify-content:space-between;flex-wrap:wrap;border-bottom:1px solid var(--testo);padding:.3rem 0;font-size:.85rem}
+.ultima{display:flex;gap:.75rem;margin:1rem 0;align-items:center}.ultima b{background:#b9232f;color:#fff;padding:.3rem .6rem;white-space:nowrap}
+.ultima a{transition:opacity .3s}
+.colonne{display:grid;gap:2rem}@media(min-width:52rem){.colonne{grid-template-columns:2fr 1fr}.colonne aside{border-left:1px solid var(--riga);padding-left:1.5rem}}
+.colonne>*{min-width:0}
+section li:first-child a{display:block;font-size:1.8rem;line-height:1.2;font-weight:700}
+section li:first-child{border-bottom:3px solid var(--testo)}
+button,input{border-radius:3px}
+/* sfondo */
+body{background:#0d251b radial-gradient(ellipse at 50% 0,#2b6249,#0d251b 70%) fixed}
+body::before{display:none}
+main{position:relative;background:var(--fondo);margin:2rem auto;padding:1.5rem clamp(1rem,4vw,3rem) 3rem;box-shadow:0 1.5rem 4rem #000a;border-top:8px solid #b9232f}
+@media(max-width:80rem){main{margin:6rem .5rem 1rem}}
+#bersaglio{position:fixed;z-index:-1;width:34rem;max-width:90vw;right:-9rem;top:-7rem;filter:drop-shadow(0 1rem 2rem #000a)}
+#bersaglio.due{right:auto;top:auto;left:-13rem;bottom:-13rem;opacity:.7}
 </style>
 </head>
 <body>
 <main>
 <h1>Tripla 20</h1>
-<p>Freccette: curiosità, tornei e notizie.</p>
 <p class="fatto">{{CURIOSITA}}</p>
+<div id="giochi">
+<h2>Gioca</h2>
+<details open><summary>Quiz</summary><p id="dom"></p><div class="barra" id="risp"></div><p id="esito" aria-live="polite"></p></details>
+<details><summary>Come chiudo?</summary><p><input id="punti" type="number" min="2" max="170" placeholder="Punti rimasti (2-170)" aria-label="Punti rimasti"></p><p class="grande" id="via" aria-live="polite"></p></details>
+<details><summary>Segnapunti 501</summary><p class="grande" id="tab"></p><p><input id="tiro" type="number" min="0" max="180" placeholder="Punti del turno, poi Invio" aria-label="Punti del turno"></p><div class="barra"><button id="ok">Segna</button><button id="nuova">Nuova partita</button></div><p id="msg" aria-live="polite">Chiusura sul doppio.</p></details>
+</div>
+<script>
+(()=>{const $=i=>document.getElementById(i);
+const colpi=[];for(let i=20;i;i--)colpi.push(['T'+i,3*i]);colpi.push(['Bull',50]);for(let i=20;i;i--)colpi.push([''+i,i]);colpi.push(['25',25]);for(let i=20;i;i--)colpi.push(['D'+i,2*i]);
+const doppi=colpi.filter(c=>c[0][0]=='D'||c[0]=='Bull');
+function chiudi(n){for(const d of doppi)if(d[1]==n)return[d[0]];
+for(const a of colpi)for(const d of doppi)if(a[1]+d[1]==n)return[a[0],d[0]];
+for(const a of colpi)for(const b of colpi)for(const d of doppi)if(a[1]+b[1]+d[1]==n)return[a[0],b[0],d[0]]}
+$('punti').oninput=e=>{const n=+e.target.value,c=chiudi(n);$('via').textContent=!e.target.value?'':c?c.join(' · '):'Non si chiude con tre freccette'};
+const Q=[['Massimo con tre freccette?',['180','150','170']],['Chiusura più alta?',['170','180','160']],['Quanto vale il centro rosso?',['50','25','60']],['Minimo di freccette per chiudere 501?',['9','8','10']],['Quale numero sta in cima al bersaglio?',['20','1','18']],['Hai 40 punti: cosa miri?',['Doppio 20','Triplo 20','20']]];
+let i=0,p=0;
+function quiz(){const r=$('risp');r.textContent='';if(i==Q.length){$('dom').textContent='Hai fatto '+p+' su '+Q.length;const b=document.createElement('button');b.textContent='Rigioca';b.onclick=()=>{i=p=0;$('esito').textContent='';quiz()};r.append(b);return}
+const[d,o]=Q[i];$('dom').textContent=d;[...o].sort(()=>Math.random()-.5).forEach(t=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{const si=t==o[0];p+=si;$('esito').textContent=si?'Giusto!':'No, era '+o[0];i++;quiz()};r.append(b)})}
+let s,t;const impossibili=[163,166,169,172,173,175,176,178,179];
+function tab(){$('tab').textContent=s.map((v,j)=>(j==t?'▶ ':'')+'Giocatore '+(j+1)+': '+v).join('   ')}
+function nuova(){s=[501,501];t=0;$('msg').textContent='Chiusura sul doppio.';tab()}
+function segna(){const e=$('tiro'),n=+e.value;if(s.includes(0))return;if(!e.value||!Number.isInteger(n)||n<0||n>180||impossibili.includes(n)){$('msg').textContent='Punteggio non valido';return}
+const r=s[t]-n;e.value='';if(r<0||r==1||(r==0&&!chiudi(n))){$('msg').textContent='Sballato: il punteggio non cambia'}else{s[t]=r;$('msg').textContent=r==0?'Giocatore '+(t+1)+' vince!':chiudi(r)?'Chiusura: '+chiudi(r).join(' · '):''}
+if(r!=0)t=1-t;tab()}
+$('ok').onclick=segna;$('tiro').onkeydown=e=>{if(e.key=='Enter')segna()};$('nuova').onclick=nuova;
+quiz();nuova()})();
+</script>
 {{SEZIONI}}
 <footer>Aggiornato il {{AGGIORNATO}}. Fonte delle notizie: Google News; gli articoli sono dei rispettivi editori.</footer>
 </main>
@@ -55,6 +103,34 @@ const bottoni=sez.map((s,i)=>{const b=crea('button',s.querySelector('h2').textCo
 function scegli(i){sez.forEach((s,j)=>{s.hidden=i!==j;bottoni[j].setAttribute('aria-pressed',i===j)})}
 cerca.oninput=()=>{const q=cerca.value.toLowerCase();document.querySelectorAll('li').forEach(l=>l.hidden=!l.textContent.toLowerCase().includes(q))};
 scegli(0)}
+</script>
+<script>
+(()=>{const m=document.querySelector('main'),h=m.querySelector('h1');
+const el=(t,c)=>{const e=document.createElement(t);if(c)e.className=c;return e};
+const d=el('div','data'),a=el('span'),b=el('span');a.textContent=new Date().toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long',year:'numeric'});b.textContent='Il quotidiano delle freccette';d.append(a,b);h.after(d);
+const g=el('div','colonne'),sx=el('div'),dx=el('aside'),f=m.querySelector('footer');
+const t=el('h2');t.textContent='La curiosità';
+dx.append(t,m.querySelector('.fatto'),m.querySelector('.fatto+.barra')||'',document.getElementById('giochi'));
+const sez=[...m.querySelectorAll('section')];
+if(sez.length){sx.append(sez[0].previousElementSibling.previousElementSibling,sez[0].previousElementSibling,...sez)}
+g.append(sx,dx);f.before(g);
+const links=[...(sez.at(-1)?.querySelectorAll('li a')||[])];
+if(links.length){const u=el('div','ultima'),e=el('b'),l=el('a');e.textContent='Ultim’ora';l.target='_blank';l.rel='noopener';u.append(e,l);g.before(u);let i=0;
+const gira=()=>{const x=links[i++%links.length];l.href=x.href;l.textContent=x.textContent};gira();
+setInterval(()=>{if(!u.matches(':hover,:focus-within'))gira()},6000)}
+})();
+</script>
+<script>
+(()=>{const N=[20,1,18,4,13,6,10,15,2,17,3,19,7,16,8,11,14,9,12,5];
+const P=(r,g)=>{const a=(g-90)*Math.PI/180;return (r*Math.cos(a)).toFixed(1)+' '+(r*Math.sin(a)).toFixed(1)};
+const spicchio=(r1,r2,a,c)=>`<path fill="${c}" stroke="#c9ccc6" stroke-width=".7" d="M${P(r2,a-9)}A${r2} ${r2} 0 0 1 ${P(r2,a+9)}L${P(r1,a+9)}A${r1} ${r1} 0 0 0 ${P(r1,a-9)}Z"/>`;
+let v='<circle r="226" fill="#111"/>';
+N.forEach((n,i)=>{const a=i*18,x=i%2,col=x?'#0b6b45':'#b9232f',base=x?'#e9dcb8':'#17150f';
+v+=spicchio(16,99,a,base)+spicchio(99,107,a,col)+spicchio(107,162,a,base)+spicchio(162,170,a,col);
+const[tx,ty]=P(198,a).split(' ');v+=`<text x="${tx}" y="${ty}" fill="#eee" font-size="26" font-family="Georgia" text-anchor="middle" dominant-baseline="central">${n}</text>`});
+v+='<circle r="16" fill="#0b6b45" stroke="#c9ccc6"/><circle r="6.5" fill="#b9232f" stroke="#c9ccc6"/>';
+for(const c of ['','due']){document.body.insertAdjacentHTML('afterbegin',`<svg id="bersaglio" class="${c}" viewBox="-230 -230 460 460" aria-hidden="true">${v}</svg>`)}
+})();
 </script>
 </body>
 </html>
