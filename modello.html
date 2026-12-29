@@ -15,6 +15,15 @@ h2{font-size:1.35rem;border-bottom:3px solid var(--verde);padding-bottom:.3rem;m
 ul{list-style:none;padding:0}li{padding:.75rem 0;border-bottom:1px solid var(--riga)}
 a{color:inherit}a:hover,a:focus-visible{color:var(--rosso)}
 time,footer{display:block;font-size:.85rem;opacity:.75}
+.fatto{cursor:pointer;min-height:4.5em;transition:opacity .2s,transform .2s}
+.via{opacity:0;transform:translateX(-1rem)}
+button,input{font:inherit;border-radius:2rem;border:2px solid var(--verde);padding:.5rem 1rem;background:transparent;color:inherit}
+button{cursor:pointer;transition:background .2s,transform .1s}button:active{transform:scale(.95)}
+button[aria-pressed=true]{background:var(--verde);color:var(--fondo)}
+.barra{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}input{width:100%;box-sizing:border-box}
+section{animation:entra .3s}@keyframes entra{from{opacity:0}}
+li{transition:padding .2s}li:hover{padding-left:.5rem}[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -25,5 +34,27 @@ time,footer{display:block;font-size:.85rem;opacity:.75}
 {{SEZIONI}}
 <footer>Aggiornato il {{AGGIORNATO}}. Fonte delle notizie: Google News; gli articoli sono dei rispettivi editori.</footer>
 </main>
+<script>
+const p=document.querySelector('.fatto'),fatti=p.innerHTML.split('<br><br>');
+const crea=(tag,testo,dove)=>{const e=document.createElement(tag);e.textContent=testo;dove.append(e);return e};
+const barra=()=>{const d=document.createElement('div');d.className='barra';return d};
+let n=Math.floor(Math.random()*fatti.length),tutte=false;
+p.innerHTML=fatti[n];
+function mostra(){p.classList.add('via');setTimeout(()=>{p.innerHTML=tutte?fatti.join('<br><br>'):fatti[n];p.classList.remove('via')},200)}
+const altra=()=>{n=(n+1)%fatti.length;tutte=false;elenco.textContent='Mostra tutte';mostra()};
+const comandi=barra();p.after(comandi);
+crea('button','Un’altra curiosità',comandi).onclick=altra;
+const elenco=crea('button','Mostra tutte',comandi);
+elenco.onclick=()=>{tutte=!tutte;elenco.textContent=tutte?'Mostra una':'Mostra tutte';mostra()};
+p.onclick=()=>{if(!tutte)altra()};
+const sez=[...document.querySelectorAll('section')],schede=barra();
+if(sez.length){sez[0].before(schede);
+const cerca=document.createElement('input');cerca.type='search';cerca.placeholder='Cerca una notizia o un giocatore';cerca.setAttribute('aria-label',cerca.placeholder);
+schede.after(cerca);
+const bottoni=sez.map((s,i)=>{const b=crea('button',s.querySelector('h2').textContent,schede);b.onclick=()=>scegli(i);return b});
+function scegli(i){sez.forEach((s,j)=>{s.hidden=i!==j;bottoni[j].setAttribute('aria-pressed',i===j)})}
+cerca.oninput=()=>{const q=cerca.value.toLowerCase();document.querySelectorAll('li').forEach(l=>l.hidden=!l.textContent.toLowerCase().includes(q))};
+scegli(0)}
+</script>
 </body>
 </html>
