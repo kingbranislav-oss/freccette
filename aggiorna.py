@@ -72,7 +72,7 @@ class Tabella(HTMLParser):
         a = dict(attrs)
         if tag == "tr": self.riga = []
         elif tag in ("td", "th") and self.riga is not None: self.cella = ""
-        elif tag == "img" and self.cella is not None: self.cella += a.get("alt") or ""
+        elif tag == "img" and self.cella is not None: self.cella += a.get("alt") if a.get("alt") in ("Increase", "Decrease", "Steady") else ""
     def handle_data(self, d):
         if self.cella is not None: self.cella += d
     def handle_endtag(self, tag):
@@ -85,16 +85,17 @@ def classifica():
     try:
         url = "https://en.wikipedia.org/w/api.php?" + urllib.parse.urlencode({"action": "parse",
             "page": "PDC World Rankings", "prop": "text", "redirects": "1", "format": "json", "formatversion": "2"})
-        req = urllib.request.Request(url, headers={"User-Agent": "PaginaFreccette/1.0 (pagina amatoriale)"})
+        req = urllib.request.Request(url, headers={"User-Agent": "PaginaFreccette/1.0 (https://github.com/kingbranislav-oss/freccette)"})
         with urllib.request.urlopen(req, timeout=30) as r:
             testo = json.load(r)["parse"]["text"]
         t = Tabella(); t.feed(testo)
-        righe = [c for c in t.righe if len(c) == 4 and c[0].isdigit() and c[3].startswith("£")]
+        righe = [c for c in t.righe if len(c) == 4 and c[0].isdigit() and "£" in c[3]]
         if not righe:
             raise ValueError("tabella non trovata")
     except Exception as e:
         print("Classifica non disponibile:", e)
-        return ""
+        return ('<div id="classifica"><h2>Classifica mondiale PDC</h2><p>Non disponibile: '
+                + html.escape(str(e)) + '</p><input id="trova" hidden><table><tbody></tbody></table></div>' + SCRIPT_MENU)
     data = re.search(r"Rankings as of (\d{1,2} \w+ \d{4})", re.sub("<[^>]+>", "", testo))
     corpo = ""
     for pos, var, nome, soldi in righe:
@@ -122,6 +123,35 @@ const nav=document.createElement("nav");nav.className="menu";
 for(const[n,s]of[["Notizie",".colonne"],["Giochi","#giochi"],["Classifica e statistiche","#classifica"],["Foto","#foto"]]){const t=document.querySelector(s);if(!t)continue;t.style.scrollMarginTop="4rem";const b=document.createElement("a");b.textContent=n;b.href="#";b.onclick=e=>{e.preventDefault();t.scrollIntoView({behavior:"smooth"})};nav.append(b)}
 document.querySelector(".data").after(nav)})</script>"""
 
+# Titolo della pagina: cambialo qui
+TITOLO = "Sbronzi di Sisal"
+
+# Foto di sfondo: voce di Wikipedia di cui usare l'immagine
+SFONDO = "Alexandra Palace"
+
+def tema():
+    """Grafica scura da palco con foto vera sullo sfondo."""
+    foto, credito = "", ""
+    try:
+        voce = wiki("en.wikipedia.org", titles=SFONDO, redirects="1", prop="pageimages",
+                    piprop="name", pilicense="free")["pages"][0]
+        info = wiki("commons.wikimedia.org", titles="File:" + voce["pageimage"], prop="imageinfo",
+                    iiprop="url|extmetadata", iiurlwidth="1920")["pages"][0]["imageinfo"][0]
+        meta = info["extmetadata"]
+        autore = html.unescape(re.sub("<[^>]+>", "", meta.get("Artist", {}).get("value", "autore non indicato"))).strip()
+        licenza = meta.get("LicenseShortName", {}).get("value", "")
+        foto = f',url("{info["thumburl"]}") center/cover fixed'
+        credito = (f'<p><a href="{html.escape(info["descriptionurl"])}">Foto di sfondo: '
+                   f'{html.escape(autore)}, {html.escape(licenza)}</a></p>')
+    except Exception as e:
+        print("Sfondo non disponibile:", e)
+    return ('<style>:root{color-scheme:dark;--fondo:#0b1020;--testo:#f2f4f8;--verde:#2ee59d;--rosso:#ff3b4e;--riga:#2a3350}'
+            f'body{{background:linear-gradient(#050814b0,#050814d9){foto};background-color:#050814}}'
+            '#bersaglio,body::before{display:none}main{background:#0b1020ed;border-top:6px solid var(--rosso)}'
+            'h1{font-family:"Arial Narrow",Impact,system-ui,sans-serif;font-style:italic;text-transform:uppercase}'
+            'h2{border-bottom-color:var(--rosso)}</style>'
+            f'<div class="credito">{credito}<small>Versione 5</small></div>')
+
 def pagina(sezioni, adesso, foto=""):
     with open("curiosita.txt", encoding="utf-8") as f:
         fatti = [r.strip() for r in f if r.strip()]
@@ -138,6 +168,8 @@ def pagina(sezioni, adesso, foto=""):
         blocchi += f"<section><h2>{titolo}</h2><ul>{righe}</ul></section>"
     with open("modello.html", encoding="utf-8") as f:
         out = f.read()
+    out = re.sub(r"<h1>.*?</h1>", lambda m: f"<h1>{html.escape(TITOLO)}</h1>", out)
+    out = re.sub(r"<title>.*?</title>", lambda m: f"<title>{html.escape(TITOLO)}</title>", out)
     return (out.replace("{{CURIOSITA}}", elenco)
                .replace("{{AGGIORNATO}}", f"{adesso:%d/%m/%Y alle %H:%M}")
                .replace("{{SEZIONI}}", blocchi)
@@ -148,4 +180,4 @@ if __name__ == "__main__":
     dati = [(t, leggi(q)) for t, q in SEZIONI]
     os.makedirs("sito", exist_ok=True)
     with open("sito/index.html", "w", encoding="utf-8") as f:
-        f.write(pagina(dati, dt.datetime.now(ROMA), galleria() + classifica()))
+        f.write(pagina(dati, dt.datetime.now(ROMA), galleria() + classifica() + tema()))
