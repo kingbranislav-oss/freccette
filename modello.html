@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<meta name="theme-color" content="#080d19">\n<link rel="manifest" href="app.webmanifest">\n<link rel="icon" href="icon.svg" type="image/svg+xml">
 <title>Sbronzi di Sisal</title>
 <style>
 :root{color-scheme:light dark;--fondo:#f7f8f6;--testo:#17201b;--verde:#0b6b45;--rosso:#b9232f;--riga:#cfd6d1}
@@ -291,5 +291,5 @@ v+='<circle r="16" fill="#0b6b45" stroke="#c9ccc6"/><circle r="6.5" fill="#b9232
 for(const c of ['','due']){document.body.insertAdjacentHTML('afterbegin',`<svg id="bersaglio" class="${c}" viewBox="-230 -230 460 460" aria-hidden="true">${v}</svg>`)}
 })();
 </script>
-</body>
+<script>if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(err => console.warn("Service worker non disponibile", err)));</script>\n</body>
 </html>
