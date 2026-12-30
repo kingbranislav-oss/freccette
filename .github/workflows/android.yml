@@ -1,0 +1,45 @@
+name: Crea app Android
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Scarica il progetto
+        uses: actions/checkout@v4
+      - name: Configura Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Genera il sito dell’app
+        run: python3 aggiorna.py
+      - name: Configura Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Installa Capacitor
+        run: npm install
+      - name: Configura Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Configura Android SDK
+        uses: android-actions/setup-android@v3
+      - name: Crea il progetto Android
+        run: npx cap add android
+      - name: Sincronizza l’app
+        run: npx cap sync android
+      - name: Compila APK
+        run: cd android && chmod +x gradlew && ./gradlew assembleDebug
+      - name: Pubblica APK come artefatto
+        uses: actions/upload-artifact@v4
+        with:
+          name: Darts-Arena-Android
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30
