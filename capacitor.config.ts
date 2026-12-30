@@ -1,7 +1,7 @@
 import type { CapacitorConfig } from "@capacitor/cli";
 
 const config: CapacitorConfig = {
-  appId: "it.sbronzidis isal.dartsarena".replace(" ", ""),
+  appId: "it.sbronzidis.sisal.dartsarena",
   appName: "Darts Arena",
   webDir: "sito",
   bundledWebRuntime: false,
