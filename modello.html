@@ -8,148 +8,39 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <title>Sbronzi di Sisal</title>
 <style>
-:root{color-scheme:light dark;--fondo:#f7f8f6;--testo:#17201b;--verde:#0b6b45;--rosso:#b9232f;--riga:#cfd6d1}
-@media(prefers-color-scheme:dark){:root{--fondo:#101813;--testo:#edf1ee;--verde:#5cc79a;--rosso:#ff7a80;--riga:#2c3a32}}
-body{margin:0;background:var(--fondo);color:var(--testo);font:17px/1.55 system-ui,sans-serif}
-main{max-width:42rem;margin:auto;padding:1.5rem 1rem 3rem}
-h1{font:800 clamp(2.5rem,12vw,4.5rem)/1 "Arial Narrow",system-ui,sans-serif;margin:0;color:var(--verde)}
-h2{font-size:1.35rem;border-bottom:3px solid var(--verde);padding-bottom:.3rem;margin-top:2.5rem}
-.fatto{font-size:1.35rem;border-left:.6rem solid var(--rosso);padding-left:1rem;margin:2rem 0}
-ul{list-style:none;padding:0}li{padding:.75rem 0;border-bottom:1px solid var(--riga)}
-a{color:inherit}a:hover,a:focus-visible{color:var(--rosso)}
-time,footer{display:block;font-size:.85rem;opacity:.75}
-.fatto{cursor:pointer;min-height:4.5em;transition:opacity .2s,transform .2s}
-.via{opacity:0;transform:translateX(-1rem)}
-button,input{font:inherit;border-radius:2rem;border:2px solid var(--verde);padding:.5rem 1rem;background:transparent;color:inherit}
-button{cursor:pointer;transition:background .2s,transform .1s}button:active{transform:scale(.95)}
-button[aria-pressed=true]{background:var(--verde);color:var(--fondo)}
-.barra{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}input{width:100%;box-sizing:border-box}
-section{animation:entra .3s}@keyframes entra{from{opacity:0}}
-li{transition:padding .2s}li:hover{padding-left:.5rem}[hidden]{display:none!important}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-summary{cursor:pointer;font-weight:700;padding:.75rem 0;border-bottom:1px solid var(--riga)}.grande{font-size:1.5rem;white-space:pre-wrap}
-/* giornale */
-body{font-family:Georgia,"Times New Roman",serif}
-body::before{content:"";position:fixed;width:90vmax;height:90vmax;right:-35vmax;top:-25vmax;border-radius:50%;z-index:-1;opacity:.13;
-background:radial-gradient(circle,#b9232f 0 3%,#0b6b45 3% 7%,transparent 7% 38%,#b9232f 38% 42%,transparent 42% 64%,#0b6b45 64% 69%,transparent 69%),repeating-conic-gradient(from -9deg,#111 0 18deg,#d8c9a3 18deg 36deg)}
-main{max-width:70rem}
-h1{font-family:Georgia,serif;text-align:center;border-bottom:6px double var(--testo);padding-bottom:.5rem;color:var(--testo)}
-.data{display:flex;justify-content:space-between;flex-wrap:wrap;border-bottom:1px solid var(--testo);padding:.3rem 0;font-size:.85rem}
-.ultima{display:flex;gap:.75rem;margin:1rem 0;align-items:center}.ultima b{background:#b9232f;color:#fff;padding:.3rem .6rem;white-space:nowrap}
-.ultima a{transition:opacity .3s}
-.colonne{display:grid;gap:2rem}@media(min-width:52rem){.colonne{grid-template-columns:2fr 1fr}.colonne aside{border-left:1px solid var(--riga);padding-left:1.5rem}}
-.colonne>*{min-width:0}
-section li:first-child a{display:block;font-size:1.8rem;line-height:1.2;font-weight:700}
-section li:first-child{border-bottom:3px solid var(--testo)}
-button,input{border-radius:3px}
-/* sfondo */
-body{background:#0d251b radial-gradient(ellipse at 50% 0,#2b6249,#0d251b 70%) fixed}
-body::before{display:none}
-main{position:relative;background:var(--fondo);margin:2rem auto;padding:1.5rem clamp(1rem,4vw,3rem) 3rem;box-shadow:0 1.5rem 4rem #000a;border-top:8px solid #b9232f}
-@media(max-width:80rem){main{margin:6rem .5rem 1rem}}
-#bersaglio{position:fixed;z-index:-1;width:34rem;max-width:90vw;right:-9rem;top:-7rem;filter:drop-shadow(0 1rem 2rem #000a)}
-#bersaglio.due{right:auto;top:auto;left:-13rem;bottom:-13rem;opacity:.7}
-
-/* Restyling Arena + segnapunti */
-:root{--arena:#0b1020;--arena-panel:#111a2d;--arena-green:#2ee59d;--arena-red:#ff3b4e}
-#giochi{margin-top:1.5rem}
-#giochi>h2{font-family:system-ui,sans-serif;font-size:1.65rem;letter-spacing:.08em;text-transform:uppercase}
-#giochi details{background:var(--arena-panel);border:1px solid #293650;border-radius:14px;padding:.65rem 1rem;margin:1rem 0;box-shadow:0 10px 24px #0003}
-#giochi summary{font-family:system-ui,sans-serif;color:var(--arena-green);font-size:1.05rem}
-#giochi button,#giochi input,#giochi select{font-family:system-ui,sans-serif;border-radius:9px}
-#giochi button{border:1px solid var(--arena-green);font-weight:700}
-#giochi button:hover{background:var(--arena-green);color:#07131a}
-#giochi button:disabled{opacity:.4;cursor:not-allowed}
-#giochi input,#giochi select{border:1px solid #50627d;background:#0b1220;color:#f2f4f8;padding:.7rem}
-.setup-score{display:grid;gap:.8rem;font-family:system-ui,sans-serif}
-.setup-score label{display:grid;gap:.35rem;font-size:.88rem;color:#c5d0df}
-.nomi-score{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
-.scoreboard{white-space:pre-line;background:#080e1a;border:1px solid #33425e;border-radius:12px;padding:1rem;font-family:system-ui,sans-serif;font-weight:800;font-size:clamp(1.35rem,4vw,2rem);line-height:1.5;color:#f5f7fb}
-.stat-score{white-space:pre-line;font: .9rem/1.7 system-ui,sans-serif;color:#b8c5d7}
-#giochi .grande{font-family:system-ui,sans-serif}
-@media(max-width:520px){.nomi-score{grid-template-columns:1fr}#giochi details{padding:.55rem .75rem}}
-
-/* ===== DARTS ARENA: restyling completo ===== */
-:root{color-scheme:dark;--fondo:#080d19;--testo:#f3f6fb;--verde:#35e6a2;--rosso:#ff4057;--riga:#26334c;--pannello:#111b2d;--pannello2:#0c1424}
-html{scroll-behavior:smooth;scroll-padding-top:6rem}
-body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#203d56 0,#0a1221 48%,#060a12 100%) fixed;color:var(--testo);font:16px/1.6 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
-main{width:min(1180px,calc(100% - 2rem));max-width:1180px;margin:2rem auto;padding:clamp(1rem,3vw,2.5rem);background:linear-gradient(145deg,#101a2ced,#09111fee);border:1px solid #293852;border-top:5px solid var(--rosso);border-radius:18px;box-shadow:0 24px 80px #0009}
-h1{font:900 clamp(2.5rem,7vw,5.4rem)/.95 Impact,"Arial Narrow",system-ui,sans-serif;letter-spacing:.025em;text-align:left;text-transform:uppercase;font-style:italic;color:#fff;border:0;padding:0;margin:.35rem 0 .7rem;text-shadow:0 5px 28px #0008}
-h1:after{content:"";display:block;width:6rem;height:5px;margin-top:1rem;background:linear-gradient(90deg,var(--rosso),var(--verde));border-radius:8px}
-h2{font:800 clamp(1.25rem,3vw,1.8rem)/1.2 system-ui,sans-serif;letter-spacing:.015em;color:#fff;border-bottom:1px solid #33425e;padding-bottom:.65rem;margin:2rem 0 1rem}
-h3{color:var(--verde)}
-p{max-width:78ch}
-a{color:var(--verde);text-decoration-thickness:1px;text-underline-offset:3px}
-a:hover,a:focus-visible{color:#fff}
-.data{border:0;border-bottom:1px solid #293852;padding:.45rem 0 .9rem;color:#aab8ca;font-size:.83rem}
-.data span:last-child{color:var(--verde);font-weight:700;text-transform:uppercase;letter-spacing:.12em}
-.menu{position:sticky;top:.5rem;z-index:20;display:flex;flex-wrap:wrap;gap:.45rem;padding:.55rem;background:#080e1beF;border:1px solid #293852;border-radius:12px;backdrop-filter:blur(16px);box-shadow:0 8px 25px #0005}
-.menu a{display:inline-flex;align-items:center;padding:.5rem .85rem;border-radius:8px;color:#dce6f3;text-decoration:none;font-size:.9rem;font-weight:750}
-.menu a:hover,.menu a:focus-visible{background:var(--verde);color:#07131a}
-.colonne{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(280px,.85fr);gap:clamp(1.2rem,3vw,2.5rem);align-items:start}
-.colonne>*{min-width:0}
-.colonne aside{background:linear-gradient(160deg,#17243a,#0d1627);border:1px solid #293852;border-radius:16px;padding:1rem}
-.fatto{cursor:pointer;min-height:0;margin:0;padding:1rem 1rem 1rem 1.2rem;border:1px solid #3b4c66;border-left:4px solid var(--verde);border-radius:12px;background:#0a1322;color:#dce7f4;font-size:1rem;line-height:1.55}
-.fatto:before{content:"DARTS FACT";display:block;margin-bottom:.35rem;color:var(--verde);font-size:.68rem;font-weight:900;letter-spacing:.16em}
-.ultima{gap:.8rem;margin:1.25rem 0;padding:.85rem 1rem;background:#25131d;border:1px solid #633044;border-radius:12px}
-.ultima b{background:var(--rosso);border-radius:5px;font-size:.75rem;letter-spacing:.08em}
-.ultima a{color:#fff;font-weight:700;text-decoration:none}
-section{padding:1rem 1.1rem;margin:0 0 1rem;background:#111b2d;border:1px solid #293852;border-radius:14px;animation:entra .25s}
-section h2{margin:.1rem 0 .65rem;font-size:1.2rem}
-ul{padding:0;margin:.5rem 0;list-style:none}
-li{padding:.75rem .25rem;border-bottom:1px solid #26334c;transition:background .15s,padding .15s}
-li:last-child{border-bottom:0}
-li:hover{padding-left:.6rem;background:#ffffff06}
-section li:first-child{border:0}
-section li:first-child a{display:inline;color:var(--verde);font-size:1.05rem;line-height:1.4;font-weight:800}
-time,footer{display:block;color:#92a2b8;font-size:.78rem}
-button,input,select{font:inherit}
-button{cursor:pointer;border:1px solid #3c526f;border-radius:9px;padding:.65rem .95rem;background:#1a2940;color:#f4f7fb;font-weight:750;transition:transform .15s,background .15s,border-color .15s}
-button:hover{background:#263b58;border-color:var(--verde)}
-button:active{transform:translateY(1px)}
-button[aria-pressed=true],#giochi button:first-child{border-color:var(--verde)}
-input,select{box-sizing:border-box;width:100%;border:1px solid #40516b;border-radius:9px;padding:.7rem .8rem;background:#091322;color:#fff;outline:none}
-input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--verde);outline-offset:2px}
-.barra{display:flex;flex-wrap:wrap;gap:.55rem;margin:1rem 0}
-summary{cursor:pointer;padding:.85rem 0;color:var(--verde);font-weight:850;font-family:system-ui,sans-serif;list-style-position:inside}
-#giochi{margin:0}
-#giochi>h2{margin-top:0;font-size:1.8rem;text-transform:uppercase;letter-spacing:.08em}
-#giochi details{margin:.8rem 0;padding:.35rem 1rem 1rem;background:linear-gradient(145deg,#142139,#0d1728);border:1px solid #2b3c58;border-radius:14px;box-shadow:0 10px 24px #0003}
-#giochi details[open]{border-color:#3b536f}
-#giochi summary{font-size:1rem}
-#giochi button{background:#1b2b43;border-color:#3a536f}
-#giochi button:hover{background:#25435a;border-color:var(--verde);color:#fff}
-#giochi input,#giochi select{background:#080f1c;border-color:#40516b;color:#fff}
-.setup-score{display:grid;gap:.8rem;font-family:system-ui,sans-serif}
-.setup-score label{display:grid;gap:.35rem;color:#b9c8da;font-size:.88rem}
-.nomi-score{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
-.scoreboard{white-space:pre-line;background:radial-gradient(ellipse at top,#182944,#080f1b 75%);border:1px solid #40516b;border-radius:12px;padding:1.1rem;font:900 clamp(1.35rem,4vw,2rem)/1.6 system-ui,sans-serif;color:#f5f7fb}
-.stat-score{white-space:pre-line;color:#b8c5d7;font: .9rem/1.8 system-ui,sans-serif}
-#giochi .grande{font-family:system-ui,sans-serif}
-#classifica{margin-top:2rem;padding:1rem;background:#111b2d;border:1px solid #293852;border-radius:14px}
-#classifica table{width:100%;border-collapse:collapse;font-size:.9rem}
-#classifica td,#classifica th{padding:.65rem .5rem;border-bottom:1px solid #293852;text-align:left}
-#classifica th{position:sticky;top:0;background:#17243a;color:var(--verde)}
-#classifica tbody tr:hover{background:#ffffff0b}
-#foto{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:1rem;margin:1rem 0}
-#foto figure{overflow:hidden;background:#111b2d;border:1px solid #293852;border-radius:12px}
-#foto figure img{height:170px;object-fit:cover}
-#foto figcaption{padding:.55rem;color:#c1cede}
-footer{margin-top:2rem;padding-top:1rem;border-top:1px solid #293852}
-.credito{font-size:.72rem;color:#91a1b7;margin-top:.6rem}
-.scorri{max-height:30rem;overflow:auto}
-.ultima a:hover{color:var(--verde)}
-@keyframes entra{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
-@media(max-width:850px){.colonne{grid-template-columns:1fr}.colonne aside{order:-1}.menu{top:.25rem}.data{gap:.4rem}}
-@media(max-width:560px){main{width:calc(100% - 1rem);margin:.5rem auto;padding:1rem;border-radius:12px}.nomi-score{grid-template-columns:1fr}.menu{gap:.25rem}.menu a{padding:.45rem .55rem;font-size:.8rem}#giochi details{padding:.25rem .75rem .8rem}.ultima{align-items:flex-start}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
-
+:root{color-scheme:dark;--testo:#f5f3ee;--muto:#a9abb6;--verde:#36d98b;--rosso:#ff455d;--oro:#f5c451;--riga:#ffffff1a;--vetro:#121420e6;--fondo:#121420}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#0a0b12;color:var(--testo);font:16px/1.5 system-ui,sans-serif}
+main{max-width:46rem;margin:auto;padding:0 .8rem calc(6rem + env(safe-area-inset-bottom))}
+header{text-align:center;padding:2.2rem 0 1rem}header small{color:var(--oro);letter-spacing:.25em;text-transform:uppercase;font-weight:700}
+h1{margin:.2rem 0;font:italic 900 clamp(2.4rem,11vw,4rem)/1 Impact,"Arial Narrow",system-ui,sans-serif;text-transform:uppercase;text-shadow:0 4px 24px #000}
+h2{font-size:1.25rem;margin:1.2rem 0 .6rem}a{color:var(--verde)}
+.card,#giochi details,#classifica,figure{background:var(--vetro);border:1px solid var(--riga);border-radius:16px}
+.fatto{margin:0 0 .5rem;padding:1rem;border-left:4px solid var(--oro)}
+#giochi details{padding:0 1rem;margin:.6rem 0}#giochi details[open]{padding-bottom:1rem}summary{padding:1rem 0;font-weight:800;cursor:pointer}
+button,input,select{font:inherit;color:var(--testo);background:#1d2030;border:1px solid #ffffff2b;border-radius:12px;padding:.6rem .9rem}
+input,select{width:100%}button{cursor:pointer;font-weight:700}button[aria-pressed=true]{background:var(--verde);border-color:var(--verde);color:#06140d}button:disabled{opacity:.4}
+.barra{display:flex;flex-wrap:wrap;gap:.5rem;margin:.8rem 0}.chips{flex-wrap:nowrap;overflow-x:auto}.chips button{white-space:nowrap;border-radius:2rem}
+.setup-score,.setup-score label{display:grid;gap:.5rem}.nomi-score{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.scoreboard,.stat-score,.grande{white-space:pre-line}.scoreboard{font-weight:800;font-size:1.4rem}.stat-score{color:var(--muto);font-size:.85rem}
+.giorno{color:var(--oro);text-transform:uppercase;letter-spacing:.12em;font-size:.75rem;margin:1.4rem 0 .5rem}
+.news{display:block;padding:.85rem 1rem;margin:.5rem 0;color:var(--testo);text-decoration:none;font-weight:600;line-height:1.35}
+.news small{display:flex;justify-content:space-between;gap:.5rem;color:var(--muto);font-weight:400;margin-bottom:.35rem}
+.news small b{color:var(--verde);text-transform:uppercase;font-size:.72rem}
+.news.top{font-size:1.35rem;border-top:4px solid var(--rosso)}
+#classifica{padding:.2rem 1rem 1rem;margin-top:1rem}.scorri{max-height:65vh;overflow:auto}table{width:100%;border-collapse:collapse;font-size:.88rem}
+td,th{text-align:left;padding:.6rem .3rem;border-bottom:1px solid var(--riga)}th{position:sticky;top:0;background:var(--fondo);color:var(--oro)}
+#foto figure{overflow:hidden}#foto figcaption{padding:.5rem}
+nav{position:fixed;z-index:9;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:.3rem;padding:.5rem .5rem calc(.5rem + env(safe-area-inset-bottom));background:#0c0d15f5;border-top:1px solid var(--riga)}
+nav button{flex:1;max-width:9rem;background:none;border:0;font-size:.78rem;padding:.4rem}nav span{display:block;font-size:1.3rem}
+.match{padding:.7rem 1rem;margin:.5rem 0}.match small{color:var(--muto)}.match small b,.live small b{color:var(--rosso)}.match div{display:flex;justify-content:space-between;font-size:1.05rem}.match.live{border-color:var(--rosso)}.vince{font-weight:800;color:var(--verde)}
+footer,.credito{color:var(--muto);font-size:.75rem;margin-top:1.5rem}
 </style>
 </head>
 <body>
 <main>
-<h1>Sbronzi di Sisal</h1>
-<p class="fatto">{{CURIOSITA}}</p>
+<header><small>Ally Pally · Londra</small><h1>Sbronzi di Sisal</h1></header>
+<p class="fatto card">{{CURIOSITA}}</p>
 <div id="giochi">
 <h2>Gioca</h2>
 <details open><summary>Quiz</summary><p id="dom"></p><div class="barra" id="risp"></div><p id="esito" aria-live="polite"></p></details>
@@ -257,42 +148,49 @@ crea('button','Un’altra curiosità',comandi).onclick=altra;
 const elenco=crea('button','Mostra tutte',comandi);
 elenco.onclick=()=>{tutte=!tutte;elenco.textContent=tutte?'Mostra una':'Mostra tutte';mostra()};
 p.onclick=()=>{if(!tutte)altra()};
-const sez=[...document.querySelectorAll('section')],schede=barra();
-if(sez.length){sez[0].before(schede);
-const cerca=document.createElement('input');cerca.type='search';cerca.placeholder='Cerca una notizia o un giocatore';cerca.setAttribute('aria-label',cerca.placeholder);
-schede.after(cerca);
-const bottoni=sez.map((s,i)=>{const b=crea('button',s.querySelector('h2').textContent,schede);b.onclick=()=>scegli(i);return b});
-function scegli(i){sez.forEach((s,j)=>{s.hidden=i!==j;bottoni[j].setAttribute('aria-pressed',i===j)})}
-cerca.oninput=()=>{const q=cerca.value.toLowerCase();document.querySelectorAll('li').forEach(l=>l.hidden=!l.textContent.toLowerCase().includes(q))};
-scegli(0)}
 </script>
 <script>
-(()=>{const m=document.querySelector('main'),h=m.querySelector('h1');
-const el=(t,c)=>{const e=document.createElement(t);if(c)e.className=c;return e};
-const d=el('div','data'),a=el('span'),b=el('span');a.textContent=new Date().toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long',year:'numeric'});b.textContent='Il quotidiano delle freccette';d.append(a,b);h.after(d);
-const g=el('div','colonne'),sx=el('div'),dx=el('aside'),f=m.querySelector('footer');
-const t=el('h2');t.textContent='La curiosità';
-dx.append(t,m.querySelector('.fatto'),m.querySelector('.fatto+.barra')||'',document.getElementById('giochi'));
-const sez=[...m.querySelectorAll('section')];
-if(sez.length){sx.append(sez[0].previousElementSibling.previousElementSibling,sez[0].previousElementSibling,...sez)}
-g.append(sx,dx);f.before(g);
-const links=[...(sez.at(-1)?.querySelectorAll('li a')||[])];
-if(links.length){const u=el('div','ultima'),e=el('b'),l=el('a');e.textContent='Ultim’ora';l.target='_blank';l.rel='noopener';u.append(e,l);g.before(u);let i=0;
-const gira=()=>{const x=links[i++%links.length];l.href=x.href;l.textContent=x.textContent};gira();
-setInterval(()=>{if(!u.matches(':hover,:focus-within'))gira()},6000)}
+(()=>{
+const TORNEO="2027 PDC World Darts Championship"; // voce di Wikipedia da seguire
+const box=document.createElement("div");box.id="risultati";box.innerHTML='<h2>Risultati Mondiale PDC</h2><p id="stato" aria-live="polite">Carico i risultati…</p><div id="incontri"></div><p class="credito">Fonte: <a href="https://en.wikipedia.org/wiki/'+TORNEO.replace(/ /g,"_")+'" target="_blank">Wikipedia</a> (CC BY-SA), aggiornata dai volontari: può essere in ritardo. Punteggio leg per leg: <a href="https://www.pdc.tv" target="_blank">PDC</a>.</p>';
+document.querySelector("footer").before(box);
+const serve={"1":3,"2":3,"3":4,"4":4,QF:5,SF:6,F:7},turno={"1":"1º turno","2":"2º turno","3":"3º turno","4":"Ottavi",QF:"Quarti",SF:"Semifinale",F:"Finale"};
+const esc=s=>s.replace(/[&<>"]/g,c=>"&#"+c.charCodeAt(0)+";"),pulisci=c=>c.textContent.replace(/\[.*?\]/g,"").replace(/\s*\d+\.\d+\s*$/,"").trim();
+function leggi(h){
+ const doc=new DOMParser().parseFromString(h,"text/html");let data="",ora="";const out=[];
+ doc.querySelectorAll("h2,h3,h4,h5,p,dt,caption,b,table").forEach(e=>{
+  if(e.tagName!="TABLE"){const t=e.textContent,d=t.match(/day,? (\d{1,2}) (December|January)/),o=t.match(/(\d\d):(\d\d) GMT/);
+   if(d)data=d[1]+(d[2]=="December"?"/12":"/01");if(o)ora=(+o[1]+1)+":"+o[2];return}
+  if(!/Player 1/.test(e.rows[0]?.textContent||""))return;
+  for(const r of [...e.rows].slice(1)){const c=[...r.cells].map(pulisci);if(c.length<5||!c[2]||!c[4])continue;
+   const s=c[3].match(/(\d+)\D+(\d+)/),a=s?+s[1]:null,b=s?+s[2]:null;
+   out.push({n:+c[0],t:c[1],p:c[2],q:c[4],a,b,data,ora,stato:!s?"next":Math.max(a,b)>=(serve[c[1]]||9)?"fine":"live"})}
+ });return out}
+const riga=x=>'<div class="card match '+x.stato+'"><small>'+(turno[x.t]||x.t)+" · "+x.data+(x.stato=="next"?" · ore "+x.ora:x.stato=="live"?" · <b>IN CORSO</b>":"")+'</small>'+
+ [[x.p,x.a,x.b],[x.q,x.b,x.a]].map(([n,v,w])=>'<div class="'+(x.stato=="fine"&&v>w?"vince":"")+'"><span>'+esc(n)+'</span><span>'+(v??"")+'</span></div>').join("")+'</div>';
+async function aggiorna(){
+ const $=i=>document.getElementById(i);
+ try{const r=await fetch("https://en.wikipedia.org/w/api.php?action=parse&prop=text&format=json&formatversion=2&origin=*&page="+encodeURIComponent(TORNEO),{cache:"no-store"});
+  const tutti=leggi((await r.json()).parse.text);if(!tutti.length)throw 0;
+  const g=(titolo,l)=>l.length?'<h3 class="giorno">'+titolo+'</h3>'+l.map(riga).join(""):"";
+  $("incontri").innerHTML=g("In corso",tutti.filter(x=>x.stato=="live"))+g("Prossimi",tutti.filter(x=>x.stato=="next").slice(0,8))+g("Conclusi",tutti.filter(x=>x.stato=="fine").sort((x,y)=>y.n-x.n).slice(0,30));
+  $("stato").textContent="Controllato alle "+new Date().toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"})+" · si aggiorna ogni minuto";
+ }catch(e){$("stato").textContent="Risultati non disponibili ora. Riprovo tra un minuto."}
+}
+aggiorna();setInterval(()=>{if(!document.hidden)aggiorna()},60000);
 })();
 </script>
 <script>
-(()=>{const N=[20,1,18,4,13,6,10,15,2,17,3,19,7,16,8,11,14,9,12,5];
-const P=(r,g)=>{const a=(g-90)*Math.PI/180;return (r*Math.cos(a)).toFixed(1)+' '+(r*Math.sin(a)).toFixed(1)};
-const spicchio=(r1,r2,a,c)=>`<path fill="${c}" stroke="#c9ccc6" stroke-width=".7" d="M${P(r2,a-9)}A${r2} ${r2} 0 0 1 ${P(r2,a+9)}L${P(r1,a+9)}A${r1} ${r1} 0 0 0 ${P(r1,a-9)}Z"/>`;
-let v='<circle r="226" fill="#111"/>';
-N.forEach((n,i)=>{const a=i*18,x=i%2,col=x?'#0b6b45':'#b9232f',base=x?'#e9dcb8':'#17150f';
-v+=spicchio(16,99,a,base)+spicchio(99,107,a,col)+spicchio(107,162,a,base)+spicchio(162,170,a,col);
-const[tx,ty]=P(198,a).split(' ');v+=`<text x="${tx}" y="${ty}" fill="#eee" font-size="26" font-family="Georgia" text-anchor="middle" dominant-baseline="central">${n}</text>`});
-v+='<circle r="16" fill="#0b6b45" stroke="#c9ccc6"/><circle r="6.5" fill="#b9232f" stroke="#c9ccc6"/>';
-for(const c of ['','due']){document.body.insertAdjacentHTML('afterbegin',`<svg id="bersaglio" class="${c}" viewBox="-230 -230 460 460" aria-hidden="true">${v}</svg>`)}
-})();
+addEventListener("DOMContentLoaded",()=>{
+const $=s=>document.querySelector(s),footer=$("footer"),nav=document.createElement("nav"),f=$(".fatto");
+$("#giochi").prepend(f,f.nextElementSibling);
+const pagine=[["📰","Notizie",$("#notizie")],["🔴","Risultati",$("#risultati")],["🎯","Gioca",$("#giochi")],["🏆","Classifica",$("#classifica")],["📸","Foto",$("#foto")]].filter(x=>x[2]);
+const vai=i=>{pagine.forEach((p,j)=>{p[2].hidden=i!==j;nav.children[j].setAttribute("aria-pressed",i===j)});scrollTo(0,0)};
+pagine.forEach(([ic,n,el],i)=>{footer.before(el);const b=document.createElement("button");b.innerHTML="<span>"+ic+"</span>"+n;b.onclick=()=>vai(i);nav.append(b)});
+document.body.append(nav);footer.after($("body main > .credito"));vai(0);
+let cat="";const q=$("#cerca"),filtra=()=>{document.querySelectorAll(".news").forEach(n=>{n.hidden=!(n.dataset.cat.includes(cat)&&n.textContent.toLowerCase().includes(q.value.toLowerCase()))});
+document.querySelectorAll(".gruppo").forEach(g=>g.hidden=!g.querySelector(".news:not([hidden])"))};
+q.oninput=filtra;document.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{cat=b.dataset.f;document.querySelectorAll("[data-f]").forEach(x=>x.setAttribute("aria-pressed",x===b));filtra()})});
 </script>
 <script>if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(err => console.warn("Service worker non disponibile", err)));</script>
 </body>

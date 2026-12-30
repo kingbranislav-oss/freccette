@@ -7,14 +7,18 @@ from html.parser import HTMLParser
 from zoneinfo import ZoneInfo
 
 # Fonti delle notizie per sezione: parole cercate su Google News (italiano o inglese) oppure indirizzo di un feed RSS
+def g(lingua, parole):
+    return (lingua, parole)
+
 SEZIONI = [
-    ("Tornei e risultati", [("it", "freccette (torneo OR mondiale OR finale OR risultati) when:14d"),
-                            ("en", "PDC darts (results OR final OR championship) when:7d")]),
-    ("Dal mondo (in inglese)", ["https://feeds.bbci.co.uk/sport/darts/rss.xml",
-                                ("en", "site:pdc.tv darts when:7d"),
-                                ("en", "site:dartsnews.com when:3d"),
-                                ("en", "site:skysports.com darts when:7d")]),
-    ("Ultime notizie", [("it", "freccette when:7d"), ("it", "darts PDC when:7d")]),
+    ("it", [g("it", "freccette when:7d"), g("it", "darts PDC when:7d"),
+            g("it", "site:oasport.it freccette when:14d"), g("it", "site:gazzetta.it freccette when:14d"),
+            g("it", "site:sport.sky.it freccette when:14d"), g("it", "site:eurosport.it freccette when:14d")]),
+    ("en", ["https://feeds.bbci.co.uk/sport/darts/rss.xml",
+            g("en", "site:pdc.tv darts when:7d"), g("en", "site:dartsnews.com when:3d"),
+            g("en", "site:skysports.com darts when:7d"), g("en", "site:espn.com darts when:7d"),
+            g("en", "site:livedarts.com when:7d"), g("en", "site:sportinglife.com darts when:7d"),
+            g("en", "site:theguardian.com darts when:14d"), g("en", "site:wdf.sport darts when:14d")]),
 ]
 ROMA = ZoneInfo("Europe/Rome")
 
@@ -179,53 +183,58 @@ document.getElementById("trova").oninput=e=>{const q=e.target.value.toLowerCase(
 righe.forEach((r,i)=>{const apri=()=>{const d=i?soldi(righe[i-1])-soldi(r):0;
 document.getElementById("scheda").textContent=r.cells[2].textContent+"\\nPosizione: "+r.cells[0].textContent+" ("+r.cells[1].textContent+")\\nPremi: "+r.cells[3].textContent+(i?"\\nDistacco da chi precede: £"+d.toLocaleString("it-IT"):"\\nNumero 1 del mondo")};
 r.onclick=apri;r.onkeydown=e=>{if(e.key=="Enter")apri()}});
-const nav=document.createElement("nav");nav.className="menu";
-for(const[n,s]of[["Notizie",".colonne"],["Giochi","#giochi"],["Classifica e statistiche","#classifica"],["Foto","#foto"]]){const t=document.querySelector(s);if(!t)continue;t.style.scrollMarginTop="4rem";const b=document.createElement("a");b.textContent=n;b.href="#";b.onclick=e=>{e.preventDefault();t.scrollIntoView({behavior:"smooth"})};nav.append(b)}
-document.querySelector(".data").after(nav)})</script>"""
+})</script>"""
 
 # Titolo della pagina: cambialo qui
 TITOLO = "Sbronzi di Sisal"
 
 # Foto di sfondo: voce di Wikipedia di cui usare l'immagine
-SFONDO = "Alexandra Palace"
+SFONDO = "File:GreatHall03.jpg"  # interno: Great Hall di Alexandra Palace
 
 def tema():
     """Grafica scura da palco con foto vera sullo sfondo."""
     foto, credito = "", ""
     try:
-        voce = wiki("en.wikipedia.org", titles=SFONDO, redirects="1", prop="pageimages",
-                    piprop="name", pilicense="free")["pages"][0]
-        info = wiki("commons.wikimedia.org", titles="File:" + voce["pageimage"], prop="imageinfo",
-                    iiprop="url|extmetadata", iiurlwidth="1920")["pages"][0]["imageinfo"][0]
+        info = wiki("commons.wikimedia.org", titles=SFONDO, prop="imageinfo",
+                    iiprop="url|extmetadata", iiurlwidth="1600")["pages"][0]["imageinfo"][0]
         meta = info["extmetadata"]
         autore = html.unescape(re.sub("<[^>]+>", "", meta.get("Artist", {}).get("value", "autore non indicato"))).strip()
         licenza = meta.get("LicenseShortName", {}).get("value", "")
-        foto = f',url("{info["thumburl"]}") center/cover fixed'
+        foto = f',url("{info["thumburl"]}")'
         credito = (f'<p><a href="{html.escape(info["descriptionurl"])}">Foto di sfondo: '
                    f'{html.escape(autore)}, {html.escape(licenza)}</a></p>')
     except Exception as e:
         print("Sfondo non disponibile:", e)
-    return ('<style>:root{color-scheme:dark;--fondo:#0b1020;--testo:#f2f4f8;--verde:#2ee59d;--rosso:#ff3b4e;--riga:#2a3350}'
-            f'body{{background:linear-gradient(#050814b0,#050814d9){foto};background-color:#050814}}'
-            '#bersaglio,body::before{display:none}main{background:#0b1020ed;border-top:6px solid var(--rosso)}'
-            'h1{font-family:"Arial Narrow",Impact,system-ui,sans-serif;font-style:italic;text-transform:uppercase}'
-            'h2{border-bottom-color:var(--rosso)}</style>'
-            f'<div class="credito">{credito}<small>Versione 7</small></div>')
+    return ('<style>body::before{content:"";position:fixed;inset:0;z-index:-1;'
+            f'background:linear-gradient(#0a0b1266,#0a0b12d9){foto} center/cover}}</style>'
+            f'<div class="credito">{credito}<small>Versione 8</small></div>')
 
 def pagina(sezioni, adesso, foto=""):
     with open("curiosita.txt", encoding="utf-8") as f:
         fatti = [r.strip() for r in f if r.strip()]
     elenco = "<br><br>".join(html.escape(x) for x in fatti)
-    blocchi, visti = "", set()
-    for titolo, voci in sezioni:
-        righe = ""
-        nuove = [v for v in voci if v[2] not in visti][:15]
-        for data, testo, link in nuove:
-            visti.add(link)
-            righe += (f'<li><a href="{html.escape(link)}" target="_blank" rel="noopener">'
-                      f'{html.escape(testo)}</a><time>{data.astimezone(ROMA):%d/%m, %H:%M}</time></li>')
-        righe = righe or "<li>Nessuna notizia per ora.</li>"
-        blocchi += f"<section><h2>{titolo}</h2><ul>{righe}</ul></section>"
+    tutte, visti = [], set()
+    for lingua, voci in sezioni:
+        for data, testo, link in voci[:40]:
+            titolo, _, fonte = testo.rpartition(" - ")
+            titolo = titolo or testo
+            if titolo.lower() not in visti:
+                visti.add(titolo.lower())
+                tutte.append((data.astimezone(ROMA), titolo, fonte if titolo != testo else "Notizia", link, lingua))
+    blocchi, giorno = "", None
+    for n, (data, titolo, fonte, link, lingua) in enumerate(sorted(tutte, reverse=True)):
+        if data.date() != giorno:
+            giorno = data.date()
+            diff = (adesso.date() - giorno).days
+            nome = "Oggi" if diff == 0 else "Ieri" if diff == 1 else f"{data:%d/%m}"
+            blocchi += ("</div>" if blocchi else "") + f'<div class="gruppo"><h3 class="giorno">{nome}</h3>'
+        cat = lingua + (" mondiale" if re.search(r"mondial|world|ally pally", titolo, re.I) else "")
+        blocchi += (f'<a class="news card{" top" if n == 0 else ""}" data-cat="{cat}" href="{html.escape(link)}" target="_blank" rel="noopener">'
+                    f'<small><b>{html.escape(fonte)}</b><time>{data:%H:%M}</time></small>{html.escape(titolo)}</a>')
+    chips = "".join(f'<button data-f="{v}" aria-pressed="{str(not v).lower()}">{t}</button>'
+                    for v, t in [("", "Tutte"), ("mondiale", "Mondiale"), ("it", "In italiano"), ("en", "In inglese")])
+    blocchi = (f'<div id="notizie"><div class="barra chips">{chips}</div><input id="cerca" type="search" placeholder="Cerca notizia o giocatore">'
+               + (blocchi + "</div>" if blocchi else "<p>Nessuna notizia per ora.</p>") + "</div>")
     with open("modello.html", encoding="utf-8") as f:
         out = f.read()
     out = re.sub(r"<h1>.*?</h1>", lambda m: f"<h1>{html.escape(TITOLO)}</h1>", out)
