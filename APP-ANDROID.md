@@ -1,0 +1,1 @@
+# Darts Arena – app Android e web\n\nLa pagina viene pubblicata come Progressive Web App (PWA): è utilizzabile nel browser e installabile su Android dal menu di Chrome con “Installa app” o “Aggiungi a schermata Home”. Il pacchetto APK/AAB nativo è un passaggio successivo da generare e firmare per la distribuzione Android.\n
