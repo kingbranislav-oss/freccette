@@ -46,6 +46,101 @@ main{position:relative;background:var(--fondo);margin:2rem auto;padding:1.5rem c
 @media(max-width:80rem){main{margin:6rem .5rem 1rem}}
 #bersaglio{position:fixed;z-index:-1;width:34rem;max-width:90vw;right:-9rem;top:-7rem;filter:drop-shadow(0 1rem 2rem #000a)}
 #bersaglio.due{right:auto;top:auto;left:-13rem;bottom:-13rem;opacity:.7}
+
+/* Restyling Arena + segnapunti */
+:root{--arena:#0b1020;--arena-panel:#111a2d;--arena-green:#2ee59d;--arena-red:#ff3b4e}
+#giochi{margin-top:1.5rem}
+#giochi>h2{font-family:system-ui,sans-serif;font-size:1.65rem;letter-spacing:.08em;text-transform:uppercase}
+#giochi details{background:var(--arena-panel);border:1px solid #293650;border-radius:14px;padding:.65rem 1rem;margin:1rem 0;box-shadow:0 10px 24px #0003}
+#giochi summary{font-family:system-ui,sans-serif;color:var(--arena-green);font-size:1.05rem}
+#giochi button,#giochi input,#giochi select{font-family:system-ui,sans-serif;border-radius:9px}
+#giochi button{border:1px solid var(--arena-green);font-weight:700}
+#giochi button:hover{background:var(--arena-green);color:#07131a}
+#giochi button:disabled{opacity:.4;cursor:not-allowed}
+#giochi input,#giochi select{border:1px solid #50627d;background:#0b1220;color:#f2f4f8;padding:.7rem}
+.setup-score{display:grid;gap:.8rem;font-family:system-ui,sans-serif}
+.setup-score label{display:grid;gap:.35rem;font-size:.88rem;color:#c5d0df}
+.nomi-score{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.scoreboard{white-space:pre-line;background:#080e1a;border:1px solid #33425e;border-radius:12px;padding:1rem;font-family:system-ui,sans-serif;font-weight:800;font-size:clamp(1.35rem,4vw,2rem);line-height:1.5;color:#f5f7fb}
+.stat-score{white-space:pre-line;font: .9rem/1.7 system-ui,sans-serif;color:#b8c5d7}
+#giochi .grande{font-family:system-ui,sans-serif}
+@media(max-width:520px){.nomi-score{grid-template-columns:1fr}#giochi details{padding:.55rem .75rem}}
+
+/* ===== DARTS ARENA: restyling completo ===== */
+:root{color-scheme:dark;--fondo:#080d19;--testo:#f3f6fb;--verde:#35e6a2;--rosso:#ff4057;--riga:#26334c;--pannello:#111b2d;--pannello2:#0c1424}
+html{scroll-behavior:smooth;scroll-padding-top:6rem}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#203d56 0,#0a1221 48%,#060a12 100%) fixed;color:var(--testo);font:16px/1.6 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+main{width:min(1180px,calc(100% - 2rem));max-width:1180px;margin:2rem auto;padding:clamp(1rem,3vw,2.5rem);background:linear-gradient(145deg,#101a2ced,#09111fee);border:1px solid #293852;border-top:5px solid var(--rosso);border-radius:18px;box-shadow:0 24px 80px #0009}
+h1{font:900 clamp(2.5rem,7vw,5.4rem)/.95 Impact,"Arial Narrow",system-ui,sans-serif;letter-spacing:.025em;text-align:left;text-transform:uppercase;font-style:italic;color:#fff;border:0;padding:0;margin:.35rem 0 .7rem;text-shadow:0 5px 28px #0008}
+h1:after{content:"";display:block;width:6rem;height:5px;margin-top:1rem;background:linear-gradient(90deg,var(--rosso),var(--verde));border-radius:8px}
+h2{font:800 clamp(1.25rem,3vw,1.8rem)/1.2 system-ui,sans-serif;letter-spacing:.015em;color:#fff;border-bottom:1px solid #33425e;padding-bottom:.65rem;margin:2rem 0 1rem}
+h3{color:var(--verde)}
+p{max-width:78ch}
+a{color:var(--verde);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover,a:focus-visible{color:#fff}
+.data{border:0;border-bottom:1px solid #293852;padding:.45rem 0 .9rem;color:#aab8ca;font-size:.83rem}
+.data span:last-child{color:var(--verde);font-weight:700;text-transform:uppercase;letter-spacing:.12em}
+.menu{position:sticky;top:.5rem;z-index:20;display:flex;flex-wrap:wrap;gap:.45rem;padding:.55rem;background:#080e1beF;border:1px solid #293852;border-radius:12px;backdrop-filter:blur(16px);box-shadow:0 8px 25px #0005}
+.menu a{display:inline-flex;align-items:center;padding:.5rem .85rem;border-radius:8px;color:#dce6f3;text-decoration:none;font-size:.9rem;font-weight:750}
+.menu a:hover,.menu a:focus-visible{background:var(--verde);color:#07131a}
+.colonne{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(280px,.85fr);gap:clamp(1.2rem,3vw,2.5rem);align-items:start}
+.colonne>*{min-width:0}
+.colonne aside{background:linear-gradient(160deg,#17243a,#0d1627);border:1px solid #293852;border-radius:16px;padding:1rem}
+.fatto{cursor:pointer;min-height:0;margin:0;padding:1rem 1rem 1rem 1.2rem;border:1px solid #3b4c66;border-left:4px solid var(--verde);border-radius:12px;background:#0a1322;color:#dce7f4;font-size:1rem;line-height:1.55}
+.fatto:before{content:"DARTS FACT";display:block;margin-bottom:.35rem;color:var(--verde);font-size:.68rem;font-weight:900;letter-spacing:.16em}
+.ultima{gap:.8rem;margin:1.25rem 0;padding:.85rem 1rem;background:#25131d;border:1px solid #633044;border-radius:12px}
+.ultima b{background:var(--rosso);border-radius:5px;font-size:.75rem;letter-spacing:.08em}
+.ultima a{color:#fff;font-weight:700;text-decoration:none}
+section{padding:1rem 1.1rem;margin:0 0 1rem;background:#111b2d;border:1px solid #293852;border-radius:14px;animation:entra .25s}
+section h2{margin:.1rem 0 .65rem;font-size:1.2rem}
+ul{padding:0;margin:.5rem 0;list-style:none}
+li{padding:.75rem .25rem;border-bottom:1px solid #26334c;transition:background .15s,padding .15s}
+li:last-child{border-bottom:0}
+li:hover{padding-left:.6rem;background:#ffffff06}
+section li:first-child{border:0}
+section li:first-child a{display:inline;color:var(--verde);font-size:1.05rem;line-height:1.4;font-weight:800}
+time,footer{display:block;color:#92a2b8;font-size:.78rem}
+button,input,select{font:inherit}
+button{cursor:pointer;border:1px solid #3c526f;border-radius:9px;padding:.65rem .95rem;background:#1a2940;color:#f4f7fb;font-weight:750;transition:transform .15s,background .15s,border-color .15s}
+button:hover{background:#263b58;border-color:var(--verde)}
+button:active{transform:translateY(1px)}
+button[aria-pressed=true],#giochi button:first-child{border-color:var(--verde)}
+input,select{box-sizing:border-box;width:100%;border:1px solid #40516b;border-radius:9px;padding:.7rem .8rem;background:#091322;color:#fff;outline:none}
+input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--verde);outline-offset:2px}
+.barra{display:flex;flex-wrap:wrap;gap:.55rem;margin:1rem 0}
+summary{cursor:pointer;padding:.85rem 0;color:var(--verde);font-weight:850;font-family:system-ui,sans-serif;list-style-position:inside}
+#giochi{margin:0}
+#giochi>h2{margin-top:0;font-size:1.8rem;text-transform:uppercase;letter-spacing:.08em}
+#giochi details{margin:.8rem 0;padding:.35rem 1rem 1rem;background:linear-gradient(145deg,#142139,#0d1728);border:1px solid #2b3c58;border-radius:14px;box-shadow:0 10px 24px #0003}
+#giochi details[open]{border-color:#3b536f}
+#giochi summary{font-size:1rem}
+#giochi button{background:#1b2b43;border-color:#3a536f}
+#giochi button:hover{background:#25435a;border-color:var(--verde);color:#fff}
+#giochi input,#giochi select{background:#080f1c;border-color:#40516b;color:#fff}
+.setup-score{display:grid;gap:.8rem;font-family:system-ui,sans-serif}
+.setup-score label{display:grid;gap:.35rem;color:#b9c8da;font-size:.88rem}
+.nomi-score{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.scoreboard{white-space:pre-line;background:radial-gradient(ellipse at top,#182944,#080f1b 75%);border:1px solid #40516b;border-radius:12px;padding:1.1rem;font:900 clamp(1.35rem,4vw,2rem)/1.6 system-ui,sans-serif;color:#f5f7fb}
+.stat-score{white-space:pre-line;color:#b8c5d7;font: .9rem/1.8 system-ui,sans-serif}
+#giochi .grande{font-family:system-ui,sans-serif}
+#classifica{margin-top:2rem;padding:1rem;background:#111b2d;border:1px solid #293852;border-radius:14px}
+#classifica table{width:100%;border-collapse:collapse;font-size:.9rem}
+#classifica td,#classifica th{padding:.65rem .5rem;border-bottom:1px solid #293852;text-align:left}
+#classifica th{position:sticky;top:0;background:#17243a;color:var(--verde)}
+#classifica tbody tr:hover{background:#ffffff0b}
+#foto{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:1rem;margin:1rem 0}
+#foto figure{overflow:hidden;background:#111b2d;border:1px solid #293852;border-radius:12px}
+#foto figure img{height:170px;object-fit:cover}
+#foto figcaption{padding:.55rem;color:#c1cede}
+footer{margin-top:2rem;padding-top:1rem;border-top:1px solid #293852}
+.credito{font-size:.72rem;color:#91a1b7;margin-top:.6rem}
+.scorri{max-height:30rem;overflow:auto}
+.ultima a:hover{color:var(--verde)}
+@keyframes entra{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media(max-width:850px){.colonne{grid-template-columns:1fr}.colonne aside{order:-1}.menu{top:.25rem}.data{gap:.4rem}}
+@media(max-width:560px){main{width:calc(100% - 1rem);margin:.5rem auto;padding:1rem;border-radius:12px}.nomi-score{grid-template-columns:1fr}.menu{gap:.25rem}.menu a{padding:.45rem .55rem;font-size:.8rem}#giochi details{padding:.25rem .75rem .8rem}.ultima{align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -56,7 +151,27 @@ main{position:relative;background:var(--fondo);margin:2rem auto;padding:1.5rem c
 <h2>Gioca</h2>
 <details open><summary>Quiz</summary><p id="dom"></p><div class="barra" id="risp"></div><p id="esito" aria-live="polite"></p></details>
 <details><summary>Come chiudo?</summary><p><input id="punti" type="number" min="2" max="170" placeholder="Punti rimasti (2-170)" aria-label="Punti rimasti"></p><p class="grande" id="via" aria-live="polite"></p></details>
-<details><summary>Segnapunti 501</summary><p class="grande" id="tab"></p><p><input id="tiro" type="number" min="0" max="180" placeholder="Punti del turno, poi Invio" aria-label="Punti del turno"></p><div class="barra"><button id="ok">Segna</button><button id="nuova">Nuova partita</button></div><p id="msg" aria-live="polite">Chiusura sul doppio.</p></details>
+<details><summary>Segnapunti 501 / 301</summary>
+<div class="setup-score">
+  <label>Partenza <select id="partita"><option value="501">501</option><option value="301">301</option></select></label>
+  <div class="nomi-score"><label>Giocatore 1<input id="nome1" maxlength="20" value="Giocatore 1" aria-label="Nome giocatore 1"></label><label>Giocatore 2<input id="nome2" maxlength="20" value="Giocatore 2" aria-label="Nome giocatore 2"></label></div>
+</div>
+<p class="grande scoreboard" id="tab" aria-live="polite"></p>
+<p><input id="tiro" type="number" min="0" max="180" placeholder="Punti del turno (0–180), poi Invio" aria-label="Punti del turno"></p>
+<div class="barra"><button id="ok">Segna turno</button><button id="annulla" type="button">Annulla ultimo</button><button id="nuova" type="button">Nuova partita</button></div>
+<p id="msg" aria-live="polite">Double Out: la chiusura deve terminare con un doppio o Bull.</p>
+<p id="statistiche" class="stat-score" aria-live="polite"></p>
+</details>
+
+<details id="allenamento"><summary>Allenamento · sfida del giorno</summary>
+<p id="sfida-intro">Risolvi la chiusura del giorno con massimo tre freccette e Double Out.</p>
+<div class="setup-score">
+<label>Punti da chiudere <strong id="bersaglio-giorno" class="scoreboard" style="font-size:2rem">—</strong></label>
+<label>La tua combinazione<input id="risposta-sfida" type="text" maxlength="24" placeholder="Es. T20 · T20 · D15" autocomplete="off"></label>
+</div>
+<div class="barra"><button id="verifica-sfida" type="button">Verifica combinazione</button><button id="soluzione-sfida" type="button">Mostra soluzione</button></div>
+<p id="esito-sfida" aria-live="polite"></p>
+</details>
 </div>
 <script>
 (()=>{const $=i=>document.getElementById(i);
@@ -70,14 +185,58 @@ const Q=[['Massimo con tre freccette?',['180','150','170']],['Chiusura più alta
 let i=0,p=0;
 function quiz(){const r=$('risp');r.textContent='';if(i==Q.length){$('dom').textContent='Hai fatto '+p+' su '+Q.length;const b=document.createElement('button');b.textContent='Rigioca';b.onclick=()=>{i=p=0;$('esito').textContent='';quiz()};r.append(b);return}
 const[d,o]=Q[i];$('dom').textContent=d;[...o].sort(()=>Math.random()-.5).forEach(t=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{const si=t==o[0];p+=si;$('esito').textContent=si?'Giusto!':'No, era '+o[0];i++;quiz()};r.append(b)})}
-let s,t;const impossibili=[163,166,169,172,173,175,176,178,179];
-function tab(){$('tab').textContent=s.map((v,j)=>(j==t?'▶ ':'')+'Giocatore '+(j+1)+': '+v).join('   ')}
-function nuova(){s=[501,501];t=0;$('msg').textContent='Chiusura sul doppio.';tab()}
-function segna(){const e=$('tiro'),n=+e.value;if(s.includes(0))return;if(!e.value||!Number.isInteger(n)||n<0||n>180||impossibili.includes(n)){$('msg').textContent='Punteggio non valido';return}
-const r=s[t]-n;e.value='';if(r<0||r==1||(r==0&&!chiudi(n))){$('msg').textContent='Sballato: il punteggio non cambia'}else{s[t]=r;$('msg').textContent=r==0?'Giocatore '+(t+1)+' vince!':chiudi(r)?'Chiusura: '+chiudi(r).join(' · '):''}
-if(r!=0)t=1-t;tab()}
-$('ok').onclick=segna;$('tiro').onkeydown=e=>{if(e.key=='Enter')segna()};$('nuova').onclick=nuova;
-quiz();nuova()})();
+const impossibili=[159,162,163,165,166,168,169,172,173,175,176,178,179];
+const nomi=()=>[$('nome1').value.trim()||'Giocatore 1',$('nome2').value.trim()||'Giocatore 2'];
+let stato;
+function nuovoStato(){const partenza=+$('partita').value;return{punteggi:[partenza,partenza],turno:0,storico:[],stat:[{punti:0,turni:0,migliore:0},{punti:0,turni:0,migliore:0}],vincitore:-1};}
+function disegna(){
+ const ns=nomi();
+ $('tab').textContent=stato.punteggi.map((v,j)=>(j===stato.turno&&stato.vincitore<0?'▶ ':'')+ns[j]+'\\n'+v+' punti').join('\\n\\n');
+ $('statistiche').textContent=stato.stat.map((x,j)=>ns[j]+': media '+(x.turni?(x.punti/x.turni).toFixed(1):'0.0')+' | miglior turno '+x.migliore).join('\\n');
+ $('annulla').disabled=stato.storico.length===0;
+}
+function nuova(){stato=nuovoStato();$('tiro').value='';$('msg').textContent='Nuova partita: Double Out attivo.';disegna();}
+function segna(){
+ const e=$('tiro'),n=Number(e.value);
+ if(stato.vincitore>=0)return;
+ if(e.value===''||!Number.isInteger(n)||n<0||n>180||impossibili.includes(n)){$('msg').textContent='Punteggio del turno non valido.';return;}
+ const giocatore=stato.turno,resto=stato.punteggi[giocatore]-n;
+ stato.storico.push(JSON.parse(JSON.stringify({punteggi:stato.punteggi,turno:stato.turno,stat:stato.stat,vincitore:stato.vincitore})));
+ e.value='';
+ if(resto<0||resto===1||(resto===0&&!chiudi(n))){
+   $('msg').textContent='Sballato: il punteggio torna a '+stato.punteggi[giocatore]+'.';
+   stato.turno=1-giocatore;
+ }else{
+   stato.punteggi[giocatore]=resto;
+   stato.stat[giocatore].punti+=n;stato.stat[giocatore].turni++;
+   stato.stat[giocatore].migliore=Math.max(stato.stat[giocatore].migliore,n);
+   if(resto===0){stato.vincitore=giocatore;$('msg').textContent=nomi()[giocatore]+' vince! Chiusura: '+chiudi(n).join(' · ')+'.';}
+   else{$('msg').textContent=chiudi(resto)?'Checkout possibile: '+chiudi(resto).join(' · '):'Turno registrato.';stato.turno=1-giocatore;}
+ }
+ disegna();
+}
+function annulla(){
+ const prec=stato.storico.pop();
+ if(!prec){$('msg').textContent='Non ci sono turni da annullare.';return;}
+ stato.punteggi=prec.punteggi;stato.turno=prec.turno;stato.stat=prec.stat;stato.vincitore=prec.vincitore;
+ $('tiro').value='';$('msg').textContent='Ultimo turno annullato.';disegna();
+}
+$('ok').onclick=segna;$('tiro').onkeydown=e=>{if(e.key==='Enter')segna()};
+$('nuova').onclick=nuova;$('annulla').onclick=annulla;$('partita').onchange=nuova;
+$('nome1').oninput=disegna;$('nome2').oninput=disegna;
+quiz();nuova();
+
+const sfidaN=(()=>{const d=new Date();const key=d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();return 40+(key*37%131)})();
+const bersaglioSfida=$('bersaglio-giorno'),rispostaSfida=$('risposta-sfida'),esitoSfida=$('esito-sfida');
+if(bersaglioSfida){bersaglioSfida.textContent=sfidaN;
+ const soluzione=chiudi(sfidaN);
+ const normalizza=x=>x.toUpperCase().replace(/\s+/g,'').replace(/[·,;>+]/g,'-').replace(/--+/g,'-').replace(/^-|-$/g,'');
+ $('verifica-sfida').onclick=()=>{const v=normalizza(rispostaSfida.value),attesa=soluzione?normalizza(soluzione.join('-')):'';
+ esitoSfida.textContent=v&&v===attesa?'🎯 Perfetto! Chiusura corretta.':'Non ancora: controlla l’ordine delle freccette e il doppio finale.';};
+ $('soluzione-sfida').onclick=()=>{esitoSfida.textContent=soluzione?'Soluzione: '+soluzione.join(' · '):'Questa chiusura non è possibile in tre freccette.';};
+}
+
+})();
 </script>
 {{SEZIONI}}
 <footer>Aggiornato il {{AGGIORNATO}}. Fonte delle notizie: Google News; gli articoli sono dei rispettivi editori.</footer>
